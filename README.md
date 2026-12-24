@@ -28,6 +28,19 @@ total_px_with_bleed = trim_px + (2 * bleed_px_per_side)
 
 ---
 
+### Zero-Dependency CLI Calculator (Node.js 18+)
+
+```bash
+# Calculate ISO A4 at 300 DPI with 3 mm bleed
+node scripts/calc-print-px.mjs --preset a4 --dpi 300 --bleed 3mm
+
+# Custom size or JSON output for scripts / CI
+node scripts/calc-print-px.mjs --width 8.5in --height 11in --dpi 300 --bleed 0.125in --json
+node scripts/calc-print-px.mjs --list
+```
+
+---
+
 ## 2. Standard ISO, ANSI, Card & Poster Pixel Table (72 / 150 / 300 DPI)
 
 | Paper Format | Size (mm) | Size (in) | 72 DPI (1×) | 150 DPI | 300 DPI Trim | 300 DPI + 3 mm Bleed | 300 DPI + 0.125 in Bleed |
