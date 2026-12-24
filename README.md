@@ -1,38 +1,36 @@
+> **Languages:** **English** · [Deutsch](./README.de.md) · [Français](./README.fr.md) · [Nederlands](./README.nl.md) · [Español (ES)](./README.es-ES.md) · [Español (LATAM)](./README.es-419.md) · [Português (BR)](./README.pt-BR.md) · [Polski](./README.pl.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)
+
 # Figma 300 DPI Print Size, Bleed & CMYK PDF Cheatsheet
 
-A practical, copy-ready prepress reference for designers and teams preparing flyers, brochures, posters, business cards, and multi-page catalogs in **Figma**.
+Figma works in RGB pixels natively — which makes flyers, brochures, posters, and lookbooks painful to prep for print. Here is how to build accurate millimeter/inch print frames for free and export print-ready CMYK PDFs locally.
 
-- **Interactive Calculator (free, no signup, 12 languages):** [Figma Print Size, DPI & Bleed Calculator](https://www.hldlens.com/tools/print-size-calculator)
+- **Interactive Calculator (free, no signup, 12 languages):** [Print Size Calculator](https://www.hldlens.com/tools/print-size-calculator)
 - **Machine-Readable Datasets:** [`data/paper-sizes-300dpi.csv`](./data/paper-sizes-300dpi.csv) · [`data/paper-sizes-300dpi.json`](./data/paper-sizes-300dpi.json)
-- **Step-by-Step Guide:** [How to Export 300 DPI CMYK PDF with Bleed & Crop Marks in Figma](https://www.hldlens.com/guides/figma-cmyk-print-pdf)
+- **Step-by-Step Guide:** [CMYK Print PDF](https://www.hldlens.com/guides/figma-cmyk-print-pdf)
 
 ---
 
 ## 1. Exact Pixel Conversion Formulas
 
-Figma frames work in RGB pixels where `1 px = 1 pt` at **72 DPI**. To design a print-ready artboard at **300 DPI** (or 150 DPI for drafts and large-format banners):
+Figma frames work in RGB pixels where `1 px = 1 pt` at **72 DPI**. Use these formulas to compute exact **300 DPI** (or 150 DPI) trim and bleed dimensions:
 
 ```text
-trim_px            = round((millimeters / 25.4) * DPI)
-bleed_px_per_side  = round((bleed_mm / 25.4) * DPI)
+trim_px             = round((millimeters / 25.4) * DPI)
+bleed_px_per_side   = round((bleed_mm / 25.4) * DPI)
 total_px_with_bleed = trim_px + (2 * bleed_px_per_side)
 ```
 
-Common bleed pixel offsets at **300 DPI**:
-
-| Standard Bleed | Millimeters | Inches | Pixels per Side (300 DPI) | Total Added to Width & Height |
+| Standard Bleed | Millimeters | Inches | Pixels per Side (300 DPI) | Added to Width & Height |
 | --- | --- | --- | --- | --- |
 | **ISO / EU / Asia standard** | `3 mm` | `0.118 in` | **`35 px`** | `+70 px` |
 | **US / North America standard** | `3.175 mm` | `0.125 in (1/8 in)` | **`38 px`** | `+76 px` |
 | **Heavy stock / packaging** | `5 mm` | `0.197 in` | **`59 px`** | `+118 px` |
 
-> Tip: Need a custom paper size (up to 5,000 mm), landscape toggle, or instant copy button? Use the free [Figma Print Size & Bleed Calculator](https://www.hldlens.com/tools/print-size-calculator).
-
 ---
 
 ## 2. Standard ISO, ANSI, Card & Poster Pixel Table (72 / 150 / 300 DPI)
 
-| Paper Format | Physical Size (mm) | Physical Size (in) | 72 DPI (Figma 1×) | 150 DPI | 300 DPI Trim | 300 DPI + 3 mm Bleed | 300 DPI + 0.125 in Bleed |
+| Paper Format | Size (mm) | Size (in) | 72 DPI (1×) | 150 DPI | 300 DPI Trim | 300 DPI + 3 mm Bleed | 300 DPI + 0.125 in Bleed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **ISO A0** | 841 × 1189 mm | 33.11 × 46.81 in | 2,384 × 3,370 px | 4,967 × 7,022 px | **9,933 × 14,043 px** | 10,003 × 14,113 px | 10,009 × 14,119 px |
 | **ISO A1** | 594 × 841 mm | 23.39 × 33.11 in | 1,684 × 2,384 px | 3,508 × 4,967 px | **7,016 × 9,933 px** | 7,086 × 10,003 px | 7,092 × 10,009 px |
@@ -57,43 +55,62 @@ Common bleed pixel offsets at **300 DPI**:
 
 ---
 
-## 3. Prepress Checklist Before Sending a Figma PDF to a Print Shop
+## 3. Prepress & CMYK Workflow in Figma
 
-1. **Extend backgrounds past the trim line:** Photos, gradients, and edge-to-edge color fills must reach the outer bleed edge (`3 mm` or `0.125 in`) so guillotine cutting never leaves a white hairline border.
-2. **Keep text & logos inside the safe margin:** Leave at least `5–10 mm` inside the trim line (`3–5 mm` for business cards) so critical typography is never clipped.
-3. **Check embedded photo resolution:** Avoid placing upscaled low-res screenshots inside 300 DPI frames. Conversely, oversized 4,000–8,000 px photos inside small UI cards slow down Figma and bloat exports—downsize canvas fills to 2×–4× display density before exporting.
-4. **Verify PDF geometry boxes:** Commercial RIPs expect explicit **`TrimBox`** (final cut size) and **`BleedBox`** (trim + bleed) metadata plus crop marks outside the bleed area—native Figma `Export PDF` outputs RGB without CMYK conversion or prepress boxes.
-5. **Convert RGB to CMYK (or vector-preserving Hybrid Grayscale):** Neon RGB blues, greens, and magentas shift noticeably in CMYK ink. For monochrome print documents, prefer vector-preserving Hybrid Grayscale so body copy and hairlines stay crisp rather than rasterized.
-6. **Confirm fold panels before layout:** For bi-fold or tri-fold brochures, mark fold guides early—on a standard roll-fold tri-fold, the inner tucked panel is typically `2–3 mm` narrower than the front and back panels so it closes flat without buckling.
+1. **Create editable 300 DPI print frames (Free Forever)** — Open FrameParcel → Print. Pick a preset like A4, US Letter, or Business Card (or enter custom mm/in dimensions), select 300 DPI, toggle safe margins, 3 mm outer bleed, locked crop marks, and bifold/trifold fold guides, then click Create frames.
+2. **Design directly inside the guides** — Extend background photos and colors out to the bleed guide while keeping text and logos inside the safe margin. You can save up to 20 custom print presets locally for recurring client specs.
+3. **Arrange pages across one or multiple Figma pages** — Click Export PDF or switch to the PDF workspace. Select frames across multiple pages — or select a top-level group to keep the entire group on a single PDF page — and drag to reorder.
+4. **Export CMYK or Hybrid Grayscale with TrimBox & BleedBox** — Choose CMYK (or vector-preserving Hybrid Grayscale so text and strokes stay crisp), confirm 300 DPI image downsampling, enable bleed (0–25 mm), crop marks, and an optional opening password. Everything processes locally on your computer.
 
----
-
-## 4. Figma Print & Export Plugin Comparison (Local-First vs Single-Purpose)
-
-| Requirement | Native Figma | FrameParcel (HLDLens) | TinyImage Compressor |
-| --- | --- | --- | --- |
-| Cross-page batch WebP / AVIF + target KB | Basic single-page PNG/JPG/SVG/PDF | Yes (11 naming variables, 11 PNG ICC profiles, multi-part ZIP) | Yes |
-| Downsize oversized canvas image fills | Manual | **Free forever** (unlimited, 0.5×–4× density, atomic Undo) | Free layer downsizing |
-| Editable 300 DPI print frames (bleed, crop, fold) | Manual pixel math | **Free forever** (25 ISO/ANSI presets + 20 custom presets) | Not a print frame builder |
-| 300 DPI CMYK / Hybrid Grayscale PDF + TrimBox | RGB PDF only | Yes (0–25 mm bleed, crop marks, password; tested to 2,636 pages) | PDF compression |
-| Local animation & native Motion video export | No | GIF, APNG, WebP, 4K VP9 WebM, up to 8K HEVC MP4 + audio | Animated exports |
-| Creative file privacy | Cloud canvas | **100% local inside Figma Desktop (0 server uploads)** | In-plugin |
-| UI languages | 6 | **12 official languages** | English |
-| Pro annual price (per seat) | Included | **$94.80/yr ($7.90/mo, taxes included, 13 months in year 1)** | $199/yr public rate |
-
-*Pricing reflects publicly listed standard rates at the time of writing and may change. Native Figma alone is sufficient for basic single-page RGB PNG/SVG/PDF exports that do not require target-KB compression, CMYK prepress boxes, or video encoding.*
+> Local-first privacy: your design files, images, fills, PDFs, audio, and videos are processed locally inside Figma Desktop and never uploaded to remote servers.
 
 ---
 
-## 5. Related Free Resources
+## 4. Feature & Pricing Comparison
 
-- [Free Figma Print Size, DPI & Bleed Calculator](https://www.hldlens.com/tools/print-size-calculator)
-- [Fix Laggy Figma Files with Free Image Fill Downsizing](https://www.hldlens.com/guides/fix-laggy-figma-files)
-- [Cross-Page Batch Image Export in Figma (AVIF, WebP, Target KB)](https://www.hldlens.com/guides/figma-batch-export)
-- [Export 4K/8K Video, GIF & WebM Locally from Figma](https://www.hldlens.com/guides/figma-export-video)
-- [FrameParcel vs TinyImage Compressor](https://www.hldlens.com/compare/tinyimage)
-- [Install FrameParcel on Figma Community](https://www.figma.com/community/plugin/1659560060521291661) · [Product Overview](https://www.hldlens.com/frameparcel)
+Compare what is included per Figma seat so you can avoid stacking separate compression, print, and video subscriptions.
+
+| Capability | FrameParcel | TinyImage Compressor |
+| --- | --- | --- |
+| Pro monthly price (per seat) | $9.90 / mo (applicable taxes included) | $20 / mo (listed public rate) |
+| Pro annual price (per seat) | $94.80 / yr ($7.90/mo, taxes included + 1 bonus month = 13 mo first year) | $199 / yr (listed public rate) |
+| Free forever tools | Unlimited Image Fills downsizing + Unlimited Print Frame creation (25 paper presets) | Unlimited layer downsizing + limited Pro trial runs |
+| Cross-page batch image export | Choose multiple Figma pages into 1 ZIP with 11 naming variables, target KB, 11 PNG ICC profiles & PNG/JPEG fallbacks | Image compression & export formats |
+| Print frame builder (bleed, crop marks, fold guides) | Included & free forever (25 ISO/ANSI sizes, 72/150/300 DPI, 20 custom presets) | Not a dedicated print frame builder |
+| Print-ready PDF (CMYK, Hybrid Grayscale, TrimBox/BleedBox) | Included (72–300 DPI, bleed, crop marks, opening password; tested to 2,636 pages) | PDF compression & export |
+| Native Figma video & Motion export | GIF, APNG, Animated WebP, VP9 WebM & H.264/HEVC MP4 up to 8K + local/native audio | Animated GIF / WebP / WebM / MP4 from layers |
+| Creative file privacy | Processed locally inside Figma Desktop — zero design uploads | In-plugin compression |
+| Interface languages | 12 official languages (EN, DE, FR, NL, ES, PT, PL, JA, KO, ZH) | English |
+
+*Competitor pricing reflects publicly listed standard rates at the time of writing and may change. Feature availability in FrameParcel depends on your plan, input, host compatibility, and available memory.*
+
+---
+
+## 5. FAQ
+
+### Do I have to pay to create 300 DPI frames with bleed and fold guides?
+
+No. Creating print frames in FrameParcel (all 25 paper sizes, custom mm/in dimensions, safe margins, bleed, crop marks, fold guides, and 20 saved presets) is free forever with unlimited usage.
+
+### Can FrameParcel handle large multi-page catalogs or lookbooks?
+
+Yes. FrameParcel has been tested on 2,636-page multi-page PDFs and 1,960-page print PDFs with bleed, crop marks, and password protection (actual capacity depends on document complexity and host RAM).
+
+### Need exact Figma pixel dimensions before installing?
+
+Use our free browser-based Figma Print Size, DPI & Bleed Calculator to convert mm or inches into exact trim and bleed pixel dimensions in one click.
+
+---
+
+## 6. Related Free Resources
+
+- [Print Size Calculator](https://www.hldlens.com/tools/print-size-calculator)
+- [Fix Laggy Files](https://www.hldlens.com/guides/fix-laggy-figma-files)
+- [Batch Export](https://www.hldlens.com/guides/figma-batch-export)
+- [8K Video Export](https://www.hldlens.com/guides/figma-export-video)
+- [vs TinyImage](https://www.hldlens.com/compare/tinyimage)
+- [FrameParcel (English)](https://www.hldlens.com/frameparcel) · [Figma Community](https://www.figma.com/community/plugin/1659560060521291661)
 
 ## License
 
-The reference tables and datasets in this repository are dedicated to the public domain under [CC0 1.0 Universal](./LICENSE). Feel free to reuse them in design systems, scripts, or internal prepress docs.
+The reference tables and datasets in this repository are dedicated to the public domain under [CC0 1.0 Universal](./LICENSE).
